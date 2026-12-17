@@ -10,7 +10,7 @@ import { useWindowSize } from '../useWindowSize';
 
 /** Cada prêmio ganha uma cor; ela liga visualmente a faixa do prêmio ao cartão do ganhador. */
 const ACCENTS = [
-  { bg: '#FD4237', fg: '#fff' },
+  { bg: '#00C0FF', fg: '#fff' },
   { bg: '#19A7AD', fg: '#fff' },
   { bg: '#FF8A3D', fg: '#fff' },
   { bg: '#8E5BD1', fg: '#fff' },

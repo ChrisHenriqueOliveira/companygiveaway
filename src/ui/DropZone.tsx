@@ -47,7 +47,7 @@ export function DropZone({
       {...props}
       className={cn(
         'flex cursor-pointer items-center gap-4 rounded-2xl border-2 border-dashed p-5 transition',
-        over ? 'scale-[1.01] border-feather bg-[#FFF1F0]' : 'border-swan bg-polar hover:border-macaw',
+        over ? 'scale-[1.01] border-feather bg-[#E8F8FF]' : 'border-swan bg-polar hover:border-macaw',
       )}
     >
       {icon}

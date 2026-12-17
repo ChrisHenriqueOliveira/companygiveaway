@@ -125,14 +125,14 @@ export function DrawingScreen() {
           <motion.div
             aria-hidden="true"
             className="absolute -inset-5 rounded-[56px] blur-2xl"
-            style={{ background: 'linear-gradient(120deg, rgba(253,66,55,.42), rgba(255,138,61,.42), rgba(255,180,31,.42))' }}
+            style={{ background: 'linear-gradient(120deg, rgba(0,192,255,.42), rgba(25,167,173,.42), rgba(142,91,209,.38))' }}
             animate={locked ? { opacity: 1, scale: 1.05 } : { opacity: [0.45, 0.85, 0.45], scale: 1 }}
             transition={locked ? { duration: 0.4 } : { duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
           />
 
           <div
             aria-label="Sorteando"
-            className="stage-light relative overflow-hidden rounded-[40px] border-4 border-white bg-gradient-to-b from-[#FFF6F5] via-white to-[#FFF6F5] shadow-2xl"
+            className="stage-light relative overflow-hidden rounded-[40px] border-4 border-white bg-gradient-to-b from-[#F2FBFF] via-white to-[#F2FBFF] shadow-2xl"
             style={{ width, height: 5 * H, perspective: 1100 }}
           >
             {reel.map((p, i) => (
@@ -149,7 +149,7 @@ export function DrawingScreen() {
               animate={
                 locked
                   ? { borderColor: '#2EB872', boxShadow: '0 0 0 8px rgba(46,184,114,.18), 0 0 50px rgba(46,184,114,.5)', scale: [1, 1.04, 1] }
-                  : { borderColor: '#FD4237', boxShadow: '0 0 0 6px rgba(253,66,55,.12), 0 0 30px rgba(253,66,55,.32)', scale: 1 }
+                  : { borderColor: '#00C0FF', boxShadow: '0 0 0 6px rgba(0,192,255,.14), 0 0 30px rgba(0,192,255,.4)', scale: 1 }
               }
               transition={{ duration: 0.45 }}
             />

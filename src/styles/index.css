@@ -8,9 +8,9 @@
   --font-sans: 'Nunito', system-ui, sans-serif;
 
   /* Marca Viceri: tudo deriva do vermelho do logo (#fd4237). */
-  --color-feather: #fd4237; /* primária */
-  --color-feather-dark: #cf281e; /* sombra 3D / texto sobre fundo claro */
-  --color-feather-tint: #ffeceb;
+  --color-feather: #00c0ff; /* primária (botões, rótulos, destaques) */
+  --color-feather-dark: #0093c7; /* sombra 3D / texto sobre fundo claro */
+  --color-feather-tint: #e0f6ff;
   --color-mask: #ff7a70; /* tom claro */
 
   /* Secundária: o complemento do vermelho (matiz oposta), para contraste e informação. */

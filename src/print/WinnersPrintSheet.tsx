@@ -28,11 +28,11 @@ export function WinnersPrintSheet() {
 
   return createPortal(
     <div className="print-root">
-      <header className="flex items-center gap-5 border-b-[3px] border-[#FD4237] pb-3">
+      <header className="flex items-center gap-5 border-b-[3px] border-[#00C0FF] pb-3">
         {logo ? <img src={logo} alt="" className="h-14 object-contain" /> : <ViceriMark size={56} />}
         <div>
           <span className="inline-flex items-center rounded-xl bg-eel px-3 py-1.5" style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}><img src={titleUrl} alt={eventName} className="h-7 object-contain" /></span>
-          <h1 className="text-3xl font-black text-[#FD4237]">Ganhadores</h1>
+          <h1 className="text-3xl font-black text-[#0093C7]">Ganhadores</h1>
         </div>
       </header>
 
