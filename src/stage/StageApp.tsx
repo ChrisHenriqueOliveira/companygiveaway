@@ -3,9 +3,6 @@ import { Monitor, Printer, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { playTick, unlockAudio } from '../audio/reelSound';
 import bgUrl from '../brand/background.webp';
-import titleUrl from '../brand/title.png';
-import logoUrl from '../brand/logo.png';
-import { ViceriMark } from '../brand/ViceriMark';
 import { Presentinho } from '../mascot/Presentinho';
 import { printWinners } from '../print/printWinners';
 import { WinnersPrintSheet } from '../print/WinnersPrintSheet';
@@ -37,9 +34,6 @@ export function StageApp() {
   const { h } = useWindowSize();
   const screen = deriveScreen(state);
   const stage = selectActiveStage(state);
-  const { eventName, logoImageId } = state.settings;
-  const logo = logoUrl; // logo fixo (ignora o logo escolhido nos bastidores)
-  void logoImageId;
 
   const [redrawing, setRedrawing] = useState(false);
   const [conflict, setConflict] = useState(false);
@@ -162,11 +156,6 @@ export function StageApp() {
           className="absolute left-3 top-3 z-20 h-3 w-3 rounded-full bg-cardinal opacity-70"
         />
       )}
-
-      <header className="relative z-10 flex items-center justify-center gap-4 px-8 pt-5">
-        {logo ? <img src={logo} alt="" className="h-12 object-contain" /> : <ViceriMark size={40} />}
-        <img src={titleUrl} alt={eventName} className="h-9 object-contain" />
-      </header>
 
       <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-[4vw] pb-8">
         {/* Sem animação de saída: o estado do sorteio nunca pode depender de uma animação terminar. */}
