@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
+import titleUrl from '../../brand/title.png';
 import { Presentinho } from '../../mascot/Presentinho';
 import { useWindowSize } from '../useWindowSize';
 import { useAppStore } from '../../store/appStore';
@@ -16,6 +17,7 @@ export function SetupScreen({ onOpenBackstage }: { onOpenBackstage: () => void }
   return (
     <div className="flex flex-col items-center gap-8 text-center">
       <Presentinho mood="idle" size={Math.round(Math.min(h * 0.34, 320))} />
+      <img src={titleUrl} alt="Viceri Day" style={{ height: Math.round(Math.min(h * 0.1, 110)) }} className="-mt-4 object-contain" />
       <h1 className="text-[clamp(2.4rem,5vw,5rem)] font-black text-eel">Vamos preparar o sorteio!</h1>
       <ul className="flex flex-col gap-3">
         {items.map((it, i) => (
