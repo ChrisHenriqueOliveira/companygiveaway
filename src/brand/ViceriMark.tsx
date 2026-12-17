@@ -1,4 +1,4 @@
-import { BRAND_RED, MARK_PATH, MARK_VIEWBOX } from './mark';
+import { BRAND_RED, MARK_HEIGHT, MARK_PATH, MARK_VIEWBOX, MARK_WIDTH } from './mark';
 
 /** O logo da Viceri (anel vermelho vazado). Use `color` para versões em tom sobre tom ou brancas. */
 export function ViceriMark({
@@ -16,7 +16,7 @@ export function ViceriMark({
     <svg
       viewBox={MARK_VIEWBOX}
       width={size}
-      height={(size * 200) / 213}
+      height={(size * MARK_HEIGHT) / MARK_WIDTH}
       className={className}
       role={title ? 'img' : undefined}
       aria-label={title}

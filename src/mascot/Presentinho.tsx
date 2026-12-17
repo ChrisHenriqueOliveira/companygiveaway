@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, type TargetAndTransition } from 'motion/react';
-import { BRAND_RED, BRAND_RED_DARK, MARK_CENTER, MARK_PATH } from '../brand/mark';
+import { BRAND_RED, BRAND_RED_DARK, MARK_CENTER, MARK_INNER, MARK_PATH } from '../brand/mark';
 
 export type Mood = 'idle' | 'excited' | 'suspense' | 'celebrate' | 'sad';
 
@@ -123,17 +123,17 @@ export function Mascot({ mood = 'idle', size = 200 }: { mood?: Mood; size?: numb
   const spin = mood === 'celebrate' && !reduced;
   return (
     <svg
-      viewBox="0 0 213 215"
+      viewBox="0 0 213 236"
       width={size}
-      height={size * (215 / 213)}
+      height={size * (236 / 213)}
       role="img"
       aria-label="Vi, o mascote da Viceri"
       overflow="visible"
     >
-      <ellipse cx="110" cy="206" rx="64" ry="8" fill="#000" opacity="0.08" />
+      <ellipse cx="100" cy="231" rx="62" ry="8" fill="#000" opacity="0.08" />
       <motion.g
         key={mood}
-        style={{ transformBox: 'view-box', transformOrigin: '110px 200px' }}
+        style={{ transformBox: 'view-box', transformOrigin: '100px 226px' }}
         animate={bodyAnim(mood, reduced)}
       >
         <motion.g
@@ -141,12 +141,14 @@ export function Mascot({ mood = 'idle', size = 200 }: { mood?: Mood; size?: numb
           animate={spin ? { rotate: 360 } : { rotate: 0 }}
           transition={spin ? { duration: 1.2, repeat: Infinity, repeatDelay: 0.35, ease: 'easeInOut' } : undefined}
         >
+          {/* o rosto tem fundo branco (o furo do anel é preenchido) para não "flutuar" sobre o fundo azul */}
+          <path d={MARK_INNER} fill="#fff" />
           <path d={MARK_PATH} fill={BRAND_RED_DARK} fillRule="evenodd" transform="translate(0 7)" />
           <path d={MARK_PATH} fill={BRAND_RED} fillRule="evenodd" />
-          <path d="M26 72 C 34 46, 60 28, 90 20" stroke="#fff" strokeOpacity="0.5" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <path d="M64 37 C 88 27, 118 17, 150 10" stroke="#fff" strokeOpacity="0.5" strokeWidth="5" strokeLinecap="round" fill="none" />
         </motion.g>
 
-        <g transform={`rotate(-5 ${MARK_CENTER.x} ${MARK_CENTER.y})`}>
+        <g transform={`translate(-19 4) rotate(-5 ${MARK_CENTER.x + 19} ${MARK_CENTER.y - 4})`}>
           <Eyes mood={mood} reduced={reduced} />
           <circle cx="64" cy="106" r="8" fill={CHEEK} opacity="0.55" />
           <circle cx="162" cy="100" r="8" fill={CHEEK} opacity="0.55" />
@@ -156,7 +158,7 @@ export function Mascot({ mood = 'idle', size = 200 }: { mood?: Mood; size?: numb
         {mood === 'suspense' && (
           // Gota de suor na testa, acima do olho direito: nasce em cima e escorre PARA BAIXO, sumindo.
           // Posição fixa em <g transform>; só o deslocamento vertical é animado (x/y em style de <path> não é confiável em SVG).
-          <g transform="translate(160 36)">
+          <g transform="translate(142 40)">
             <motion.path
               d="M0 -9 Q9 5 0 11 Q-9 5 0 -9 Z"
               fill={TEAL}
@@ -165,13 +167,13 @@ export function Mascot({ mood = 'idle', size = 200 }: { mood?: Mood; size?: numb
             />
           </g>
         )}
-        {mood === 'sad' && <ellipse cx="66" cy="124" rx="4.5" ry="7" fill="#8FDDE0" />}
+        {mood === 'sad' && <ellipse cx="48" cy="128" rx="4.5" ry="7" fill="#8FDDE0" />}
         {mood === 'celebrate' && (
           <>
             <Sparkle x={14} y={22} delay={0} />
             <Sparkle x={202} y={30} delay={0.35} />
-            <Sparkle x={196} y={176} delay={0.7} />
-            <Sparkle x={22} y={168} delay={0.5} />
+            <Sparkle x={192} y={190} delay={0.7} />
+            <Sparkle x={20} y={190} delay={0.5} />
           </>
         )}
       </motion.g>
