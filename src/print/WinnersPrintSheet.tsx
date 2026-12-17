@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import titleUrl from '../brand/title.png';
+import logoUrl from '../brand/logo.png';
 import { ViceriMark } from '../brand/ViceriMark';
 import { useAppStore } from '../store/appStore';
 import { useWinners } from '../store/hooks';
@@ -13,7 +15,8 @@ export function WinnersPrintSheet() {
   const winners = useWinners();
   const eventName = useAppStore((s) => s.settings.eventName);
   const logoId = useAppStore((s) => s.settings.logoImageId);
-  const logo = useAppStore((s) => (logoId ? s.images[logoId] : undefined));
+  const logo = logoUrl; // logo fixo (ignora o logo escolhido nos bastidores)
+  void logoId;
   const rehearsal = useAppStore((s) => s.rehearsal.active);
   const [printedAt, setPrintedAt] = useState(() => new Date());
 
@@ -28,7 +31,7 @@ export function WinnersPrintSheet() {
       <header className="flex items-center gap-5 border-b-[3px] border-[#FD4237] pb-3">
         {logo ? <img src={logo} alt="" className="h-14 object-contain" /> : <ViceriMark size={56} />}
         <div>
-          <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#777]">{eventName}</p>
+          <span className="inline-flex items-center rounded-xl bg-eel px-3 py-1.5" style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}><img src={titleUrl} alt={eventName} className="h-7 object-contain" /></span>
           <h1 className="text-3xl font-black text-[#FD4237]">Ganhadores</h1>
         </div>
       </header>

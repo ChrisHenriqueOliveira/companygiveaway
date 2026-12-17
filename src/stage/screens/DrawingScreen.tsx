@@ -132,7 +132,7 @@ export function DrawingScreen() {
 
           <div
             aria-label="Sorteando"
-            className="relative overflow-hidden rounded-[40px] border-4 border-white bg-gradient-to-b from-[#FFF6F5] via-white to-[#FFF6F5] shadow-2xl"
+            className="stage-light relative overflow-hidden rounded-[40px] border-4 border-white bg-gradient-to-b from-[#FFF6F5] via-white to-[#FFF6F5] shadow-2xl"
             style={{ width, height: 5 * H, perspective: 1100 }}
           >
             {reel.map((p, i) => (

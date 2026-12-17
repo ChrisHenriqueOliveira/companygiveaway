@@ -2,6 +2,9 @@ import { motion } from 'motion/react';
 import { Monitor, Printer, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { playTick, unlockAudio } from '../audio/reelSound';
+import bgUrl from '../brand/background.webp';
+import titleUrl from '../brand/title.png';
+import logoUrl from '../brand/logo.png';
 import { ViceriMark } from '../brand/ViceriMark';
 import { Presentinho } from '../mascot/Presentinho';
 import { printWinners } from '../print/printWinners';
@@ -23,7 +26,6 @@ import { NoEligibleScreen } from './screens/NoEligibleScreen';
 import { PrizeRevealScreen } from './screens/PrizeRevealScreen';
 import { SetupScreen } from './screens/SetupScreen';
 import { WinnerRevealScreen } from './screens/WinnerRevealScreen';
-import { StageBackdrop } from './StageBackdrop';
 import { useWindowSize } from './useWindowSize';
 
 const PRIMARY_GUARD_MS = 600; // clique duplo do passador não pula etapa
@@ -36,7 +38,8 @@ export function StageApp() {
   const screen = deriveScreen(state);
   const stage = selectActiveStage(state);
   const { eventName, logoImageId } = state.settings;
-  const logo = logoImageId ? state.images[logoImageId] : undefined;
+  const logo = logoUrl; // logo fixo (ignora o logo escolhido nos bastidores)
+  void logoImageId;
 
   const [redrawing, setRedrawing] = useState(false);
   const [conflict, setConflict] = useState(false);
@@ -140,8 +143,11 @@ export function StageApp() {
   const openBackstage = openControl;
 
   return (
-    <main data-screen={screen} className="relative flex h-screen w-screen select-none flex-col overflow-hidden bg-white">
-      <StageBackdrop />
+    <main
+      data-screen={screen}
+      className="stage-dark relative flex h-screen w-screen select-none flex-col overflow-hidden bg-[#032a60]"
+      style={{ backgroundImage: `url(${bgUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+    >
 
       {state.rehearsal.active && (
         <div className="relative z-20 bg-bee py-1.5 text-center text-lg font-black uppercase tracking-[0.3em] text-white">
@@ -159,7 +165,7 @@ export function StageApp() {
 
       <header className="relative z-10 flex items-center justify-center gap-4 px-8 pt-5">
         {logo ? <img src={logo} alt="" className="h-12 object-contain" /> : <ViceriMark size={40} />}
-        <span className="text-xl font-extrabold uppercase tracking-[0.25em] text-wolf">{eventName}</span>
+        <img src={titleUrl} alt={eventName} className="h-9 object-contain" />
       </header>
 
       <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-[4vw] pb-8">
@@ -210,7 +216,7 @@ export function StageApp() {
 
       {screen === 'finale' && (
         <div className="absolute bottom-4 left-4 z-20 flex gap-2 opacity-30 transition-opacity hover:opacity-100 focus-within:opacity-100">
-          <button type="button" aria-label="Imprimir ganhadores" title="Imprimir ganhadores (P)" onClick={printWinners} className="rounded-xl p-2 text-wolf hover:bg-polar">
+          <button type="button" aria-label="Imprimir ganhadores" title="Imprimir ganhadores (P)" onClick={printWinners} className="rounded-xl p-2 text-wolf hover:bg-white/15">
             <Printer size={22} strokeWidth={2.5} />
           </button>
         </div>
@@ -222,11 +228,11 @@ export function StageApp() {
           aria-pressed={soundOn}
           title={soundOn ? 'Som ligado (M)' : 'Som desligado (M)'}
           onClick={toggleSound}
-          className="rounded-xl p-2 text-wolf hover:bg-polar"
+          className="rounded-xl p-2 text-wolf hover:bg-white/15"
         >
           {soundOn ? <Volume2 size={22} strokeWidth={2.5} /> : <VolumeX size={22} strokeWidth={2.5} />}
         </button>
-        <button type="button" aria-label="Abrir bastidores (janela de controle)" title="Bastidores / janela de controle (Ctrl+K)" onClick={openControl} className="rounded-xl p-2 text-wolf hover:bg-polar">
+        <button type="button" aria-label="Abrir bastidores (janela de controle)" title="Bastidores / janela de controle (Ctrl+K)" onClick={openControl} className="rounded-xl p-2 text-wolf hover:bg-white/15">
           <Monitor size={22} strokeWidth={2.5} />
         </button>
       </div>
@@ -249,7 +255,7 @@ export function StageApp() {
       <WinnersPrintSheet />
 
       {conflict && (
-        <div role="alertdialog" aria-label="Sorteio aberto em outra janela" className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-6 bg-white p-10 text-center">
+        <div role="alertdialog" aria-label="Sorteio aberto em outra janela" className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-6 bg-white p-10 text-center stage-light">
           <h2 className="text-5xl font-black text-cardinal">Este sorteio já está aberto em outra janela</h2>
           <p className="max-w-3xl text-2xl font-bold text-wolf">
             Duas janelas do palco gravando ao mesmo tempo apagariam ganhadores. Feche a outra janela e recarregue esta para continuar com os dados salvos.

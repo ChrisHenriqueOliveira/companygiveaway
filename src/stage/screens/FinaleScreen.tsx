@@ -72,7 +72,7 @@ export function FinaleScreen() {
               initial={{ scale: 0.6, opacity: 0, y: 40 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               transition={{ type: 'spring', stiffness: 260, damping: 18, delay: Math.min(0.3 + i * 0.07, 1.8) }}
-              className="relative flex flex-col overflow-hidden rounded-[22px] border-2 border-b-[6px] border-swan bg-white shadow-sm"
+              className="stage-light relative flex flex-col overflow-hidden rounded-[22px] border-2 border-b-[6px] border-swan bg-white shadow-sm"
             >
               <div
                 className="relative flex items-center justify-center"

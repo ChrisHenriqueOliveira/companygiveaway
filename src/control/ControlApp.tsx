@@ -4,6 +4,7 @@ import { Presentinho } from '../mascot/Presentinho';
 import { WinnersPrintSheet } from '../print/WinnersPrintSheet';
 import { useAppStore } from '../store/appStore';
 import { getLinkSnapshot, startMirror, subscribeLink } from '../sync/mirrorBridge';
+import titleUrl from '../brand/title.png';
 import { Badge, Toaster } from '../ui';
 import { useControlHotkeys } from './hotkeys';
 import { LivePanel } from './LivePanel';
@@ -26,7 +27,7 @@ export function ControlApp() {
         <Presentinho mood={connected ? 'idle' : 'sad'} size={52} />
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-black text-eel">Controle do sorteio</h1>
-          <p className="truncate text-sm font-bold text-wolf">{eventName}</p>
+          <span className="inline-flex items-center rounded-xl bg-eel px-3 py-1.5" style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}><img src={titleUrl} alt={eventName} className="h-5 object-contain" /></span>
         </div>
         <Badge color={connected ? 'green' : 'red'} className="text-sm">
           {connected ? '🟢 Conectado ao palco' : '🔴 Desconectado'}

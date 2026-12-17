@@ -24,7 +24,7 @@ export function SetupScreen({ onOpenBackstage }: { onOpenBackstage: () => void }
             initial={{ x: -30, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.15 * i, type: 'spring', stiffness: 380, damping: 26 }}
-            className="flex items-center gap-4 rounded-2xl border-2 border-b-4 border-swan bg-white px-6 py-3 text-2xl font-extrabold text-eel"
+            className="flex items-center gap-4 stage-light rounded-2xl border-2 border-b-4 border-swan bg-white px-6 py-3 text-2xl font-extrabold text-eel"
           >
             {it.ok ? (
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-success text-white">

@@ -199,3 +199,13 @@ body {
     page-break-inside: avoid;
   }
 }
+
+/* Palco com fundo escuro fixo: textos "escuros" viram claros; cartões brancos restauram as cores originais. */
+.stage-dark {
+  --color-eel: #ffffff;
+  --color-wolf: #d3dcff;
+}
+.stage-light {
+  --color-eel: #3b2f2e;
+  --color-wolf: #8b7f7d;
+}
